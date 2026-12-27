@@ -1,6 +1,7 @@
 package view;
 
 import java.util.ArrayList;
+import java.util.Scanner;
 
 public class Menu {
 
@@ -24,14 +25,21 @@ public class Menu {
         this.listMenu.add(choix);
     }
 
-    public void display() {
-        for (String choix : this.listMenu) {
+    public void display(Scanner scanner) {
 
-            System.out.println("#####     " + this.title + "     #####");
-            System.out.println(this.listMenu.indexOf(choix) + " - " + choix);
+        int choixMenu = -2;
+
+        while (choixMenu !=-1) {
+            for (String choix : this.listMenu) {
+
+                System.out.println("#####     " + this.title + "     #####");
+                System.out.println(this.listMenu.indexOf(choix) + " - " + choix);
+            }
+            System.out.println("-1 - Quitter");
+            System.out.println("\n");
+            System.out.print("Votre choix : ");
+            
+            choixMenu = scanner.nextInt();
         }
-        System.out.println("-1 - Quitter");
-        System.out.println("\n");
-
     }
 }

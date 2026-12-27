@@ -1,12 +1,14 @@
 package view;
 
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
-        int choix_menu = -1;
+        Scanner scanner = new Scanner(System.in);
 
         Menu menuPrincipal = new Menu("menu principal");
         menuPrincipal.addToMenu("Afficher les produits");
 
-        menuPrincipal.display();
+        menuPrincipal.display(scanner);
     }
 }
